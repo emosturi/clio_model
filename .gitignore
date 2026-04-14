@@ -11,3 +11,7 @@ build/
 outputs/*
 !outputs/.gitkeep
 .DS_Store
+
+# PDFs reales en data/forms (colócalos localmente). Solo versionamos el ejemplo sintético.
+data/forms/*.pdf
+!data/forms/ejemplo_renta_vitalicia.pdf
