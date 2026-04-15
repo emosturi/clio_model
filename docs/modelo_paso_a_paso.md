@@ -69,10 +69,10 @@ Ejemplos de métricas alineadas con el negocio:
 
 ## Paso 6 — Qué construiremos después en código (orden sugerido)
 
-1. Inventariar campos por PDF (tipo AcroForm primero).
-2. Definir el esquema de **datos de cliente** (columnas canónicas).
+1. **Inventariar campos por PDF (AcroForm).** En el repo: `pip install -r requirements.txt` y `python scripts/inventory_pdf_fields.py`. Salidas en `data/derived/form_fields_inventory.csv` (cada campo) y `data/derived/pdfs_resumen.csv` (por PDF: cuántos campos y si parece “plano” sin AcroForm).
+2. Definir el esquema de **datos de cliente** (columnas canónicas), usando el inventario del punto 1 como guía de qué datos hay que poder expresar.
 3. Crear el formato del **dataset de supervisión** del mapeo.
 4. Entrenar un baseline supervisado + línea base fuzzy.
 5. Rellenar PDF y exportar para revisión humana.
 
-Cuando quieras, el siguiente paso en el repo puede ser solo el **Paso 6.1–6.2** (sin modelo aún), para que veas tablas de campos reales de tus PDF.
+Los PDF sin filas en el inventario suelen ser **no rellenables** a nivel AcroForm (imagen / PDF plano); para esos haría falta otro pipeline (OCR o layout), distinto del inventario actual.
